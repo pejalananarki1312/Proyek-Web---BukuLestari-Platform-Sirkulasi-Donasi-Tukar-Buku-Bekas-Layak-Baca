@@ -1,5 +1,4 @@
 <x-app-layout>
-    <!-- Sapaan & Tanggal Hari Ini -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1">
@@ -18,7 +17,6 @@
         </div>
     </div>
 
-    <!-- Banner Utama: Gradasi Halus Biru Langit ke Toska Muda -->
     <div class="bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-200 rounded-2xl p-6 md:p-8 mb-8 flex items-center justify-between gap-6">
         <div class="max-w-xl">
             <h2 class="text-lg font-bold text-sky-900 mb-2">
@@ -29,7 +27,6 @@
             </p>
         </div>
 
-        <!-- Ilustrasi Buku Toska Lembut -->
         <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-white/80 border border-teal-200 text-teal-700 items-center justify-center shrink-0">
             <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.8 5.48 9.25 5 7.5 5S4.2 5.48 3 6.25v13C4.2 18.48 5.75 18 7.5 18s3.3.48 4.5 1.25m0-13C13.2 5.48 14.75 5 16.5 5c1.75 0 3.3.48 4.5 1.25v13C19.8 18.48 18.25 18 16.5 18c-1.75 0-3.3.48-4.5 1.25" />
@@ -37,11 +34,9 @@
         </div>
     </div>
 
-    <!-- 3 Kartu Ringkasan -->
     <h3 class="text-sm font-bold text-sky-900 mb-4">Ringkasan Platform</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Kartu 1: Aksen Biru Laut -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <a href="{{ route('books.index') }}" class="block bg-white border border-slate-200 hover:border-sky-300 rounded-2xl p-6 shadow-sm transition">
             <div class="flex items-center justify-between mb-4">
                 <span class="text-sm text-slate-500">Buku Tersedia</span>
                 <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
@@ -50,12 +45,11 @@
                     </svg>
                 </span>
             </div>
-            <div class="text-3xl font-bold text-sky-900 mb-1">0</div>
-            <p class="text-xs text-slate-400">Daftar buku layak baca tampil setelah modul katalog dibuat.</p>
-        </div>
+            <div class="text-3xl font-bold text-sky-900 mb-1">{{ $availableBooks }}</div>
+            <p class="text-xs text-slate-400">Eksemplar buku siap didonasikan atau ditukar.</p>
+        </a>
 
-        <!-- Kartu 2: Aksen Pasir Hangat -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <a href="{{ route('requests.index') }}" class="block bg-white border border-slate-200 hover:border-amber-300 rounded-2xl p-6 shadow-sm transition">
             <div class="flex items-center justify-between mb-4">
                 <span class="text-sm text-slate-500">Permintaan Saya</span>
                 <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
@@ -64,12 +58,11 @@
                     </svg>
                 </span>
             </div>
-            <div class="text-3xl font-bold text-sky-900 mb-1">0</div>
-            <p class="text-xs text-slate-400">Riwayat klaim atau tukar buku kamu tampil di sini.</p>
-        </div>
+            <div class="text-3xl font-bold text-sky-900 mb-1">{{ $myRequests }}</div>
+            <p class="text-xs text-slate-400">Total pengajuan klaim/tukar dari akun ini.</p>
+        </a>
 
-        <!-- Kartu 3: Aksen Toska Laut -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <a href="{{ route('impact.index') }}" class="block bg-white border border-slate-200 hover:border-teal-300 rounded-2xl p-6 shadow-sm transition">
             <div class="flex items-center justify-between mb-4">
                 <span class="text-sm text-slate-500">Buku Tersalurkan</span>
                 <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
@@ -78,8 +71,10 @@
                     </svg>
                 </span>
             </div>
-            <div class="text-3xl font-bold text-sky-900 mb-1">0</div>
-            <p class="text-xs text-slate-400">Total buku tersalurkan dan dampak kertas tampil di sini.</p>
-        </div>
+            <div class="text-3xl font-bold text-sky-900 mb-1">{{ $distributedBooks }}</div>
+            <p class="text-xs text-teal-700 font-medium">
+                Hemat Rp {{ number_format($costSaved, 0, ',', '.') }} &middot; {{ number_format($paperSavedKg, 2, ',', '.') }} kg kertas &rarr;
+            </p>
+        </a>
     </div>
 </x-app-layout>
