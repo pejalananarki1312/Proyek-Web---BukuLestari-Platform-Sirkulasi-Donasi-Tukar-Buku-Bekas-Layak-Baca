@@ -10,9 +10,29 @@ use App\Models\Handover;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// Halaman depan publik (tarik buku & dampak asli dari database)
 Route::get('/', function () {
-    return view('welcome');
-});
+    $latestBooks = Book::with('category')
+        ->where('stock', '>', 0)
+        ->latest()
+        ->take(8)
+        ->get();
+
+    $availableBooks = Book::where('stock', '>', 0)->sum('stock');
+    $distributedBooks = Handover::with('bookRequest')
+        ->get()
+        ->sum(fn ($handover) => $handover->bookRequest?->quantity ?? 0);
+    $costSaved = Handover::sum('cost_saved');
+    $paperSavedKg = Handover::sum('paper_saved_grams') / 1000;
+
+    return view('welcome', compact(
+        'latestBooks',
+        'availableBooks',
+        'distributedBooks',
+        'costSaved',
+        'paperSavedKg'
+    ));
+})->name('home');
 
 Route::get('/dashboard', function () {
     $availableBooks = Book::where('stock', '>', 0)->sum('stock');
@@ -39,7 +59,6 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('books', BookController::class)->except(['show']);
 
-    // Alur transaksi permintaan & serah terima buku
     Route::get('/permintaan', [BookRequestController::class, 'index'])->name('requests.index');
     Route::post('/books/{book}/request', [BookRequestController::class, 'store'])->name('requests.store');
     Route::patch('/permintaan/{bookRequest}/approve', [BookRequestController::class, 'approve'])->name('requests.approve');

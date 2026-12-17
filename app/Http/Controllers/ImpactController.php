@@ -6,7 +6,6 @@ use App\Models\Handover;
 
 class ImpactController extends Controller
 {
-    // Menampilkan ringkasan dampak literasi & lingkungan dari serah terima selesai
     public function index()
     {
         $totalHandovers = Handover::count();
@@ -17,7 +16,6 @@ class ImpactController extends Controller
         $totalPaperSavedGrams = Handover::sum('paper_saved_grams');
         $totalPaperSavedKg = $totalPaperSavedGrams / 1000;
 
-        // Ambil riwayat serah terima terbaru lengkap dengan buku & penerimanya
         $recentHandovers = Handover::with(['bookRequest.book.category', 'bookRequest.requester'])
             ->latest('completed_at')
             ->paginate(10);
