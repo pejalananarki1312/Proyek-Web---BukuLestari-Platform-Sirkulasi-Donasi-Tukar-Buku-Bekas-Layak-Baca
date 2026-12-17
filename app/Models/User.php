@@ -47,4 +47,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-}
+// Daftar buku yang didonasikan/ditawarkan oleh user ini
+    public function books()
+    {
+        return $this->hasMany(Book::class);
+    }
+
+    // Daftar permintaan buku yang diajukan oleh user ini
+    public function bookRequests()
+    {
+        return $this->hasMany(BookRequest::class, 'requester_id');
+    }
+    }
